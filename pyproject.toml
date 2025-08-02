@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fit-life-fitness-assistant"
+version = "1.0.0"
+description = "IoT biometric telemetry and wellness dashboard built with Flask and SQLite."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0.0",
+    "requests>=2.31.0",
+]
