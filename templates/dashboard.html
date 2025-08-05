@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fitness Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h2>Welcome, {{ username }}</h2>
+
+    <div class="dashboard-container">
+      <div class="chart-card">
+        <canvas id="heartChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <canvas id="stepChart"></canvas>
+      </div>
+      <button class="live-button">
+        <a href="http://192.168.4.1/" target="_blank">Watch Live</a>
+    </div>
+
+    <script>
+      const data = {{ data | tojson }};
+      const labels = data.map(d => d[5]);
+      const heart = data.map(d => d[2]);
+      const steps = data.map(d => d[3]);
+
+      new Chart(document.getElementById("heartChart"), {
+          type: 'line',
+          data: {
+              labels: labels,
+              datasets: [{
+                  label: 'Heart Rate (bpm)',
+                  data: heart,
+                  borderColor: '#e74c3c',
+                  backgroundColor: 'rgba(231, 76, 60, 0.2)',
+                  fill: true,
+                  tension: 0.3,
+              }]
+          },
+          options: {
+              responsive: true,
+              plugins: {
+                  legend: { display: true },
+                  tooltip: { mode: 'index', intersect: false }
+              },
+              scales: {
+                  y: {
+                      beginAtZero: true,
+                      title: { display: true, text: 'Heart Rate' }
+                  }
+              }
+          }
+      });
+
+      new Chart(document.getElementById("stepChart"), {
+          type: 'bar',
+          data: {
+              labels: labels,
+              datasets: [{
+                  label: 'Steps',
+                  data: steps,
+                  backgroundColor: '#3498db',
+                  borderRadius: 5
+              }]
+          },
+          options: {
+              responsive: true,
+              plugins: {
+                  legend: { display: true },
+                  tooltip: { mode: 'index', intersect: false }
+              },
+              scales: {
+                  y: {
+                      beginAtZero: true,
+                      title: { display: true, text: 'Step Count' }
+                  }
+              }
+          }
+      });
+    </script>
+  </body>
+</html>
