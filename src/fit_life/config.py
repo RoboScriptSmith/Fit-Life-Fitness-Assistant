@@ -8,7 +8,7 @@ import os
 class AppConfig:
     secret_key: str = "dev-local-session-key"
     database_path: str = "./data/fitlife.db"
-    daily_step_goal: int = 8000
+    daily_step_goal: int = 8000  # WHO baseline
     daily_calorie_goal: int = 500
     port: int = 5000
 
