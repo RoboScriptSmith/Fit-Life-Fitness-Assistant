@@ -19,7 +19,7 @@ def validate_telemetry(payload: dict) -> dict:
     except (KeyError, TypeError, ValueError) as exc:
         raise ValueError("heart_rate, steps, and calories must be integers.") from exc
 
-    if not (30 <= heart_rate <= 230):
+    if not (35 <= heart_rate <= 230):
         raise ValueError("heart_rate must be between 30 and 230 bpm.")
     if not (0 <= steps <= 150000):
         raise ValueError("steps must be between 0 and 150000.")
