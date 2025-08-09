@@ -75,3 +75,50 @@ class FitnessRepository:
             return False
         return check_password_hash(row["password_hash"], password)
 
+    def log_telemetry(
+        self,
+        username: str,
+        heart_rate: int,
+        steps: int,
+        calories: int,
+        timestamp: Optional[str] = None,
+    ) -> None:
+        ts = timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO fitness_data (username, heart_rate, steps, calories, timestamp) VALUES (?, ?, ?, ?, ?)",
+                (username, heart_rate, steps, calories, ts),
+            )
+
+    def recent_entries(self, username: str, limit: int = 10) -> List[Dict]:
+        safe_limit = max(1, min(100, int(limit)))
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, username, heart_rate, steps, calories, timestamp FROM fitness_data WHERE username = ? ORDER BY id DESC LIMIT ?",
+                (username, safe_limit),
+            ).fetchall()
+        return [dict(r) for r in reversed(rows)]
+
+    def user_summary(self, username: str) -> Dict[str, object]:
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS readings,
+                    COALESCE(AVG(heart_rate), 0) AS avg_hr,
+                    COALESCE(MAX(heart_rate), 0) AS peak_hr,
+                    COALESCE(SUM(steps), 0) AS total_steps,
+                    COALESCE(SUM(calories), 0) AS total_calories
+                FROM fitness_data
+                WHERE username = ?
+                """,
+                (username,),
+            ).fetchone()
+        return {
+            "username": username,
+            "readings": int(row["readings"]),
+            "avg_heart_rate": round(float(row["avg_hr"]), 1),
+            "peak_heart_rate": int(row["peak_hr"]),
+            "total_steps": int(row["total_steps"]),
+            "total_calories": int(row["total_calories"]),
+        }
