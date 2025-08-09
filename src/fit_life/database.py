@@ -50,3 +50,28 @@ class FitnessRepository:
                 """
             )
 
+    def create_user(self, username: str, password: str) -> bool:
+        if len(password or "") < 4:
+            raise ValueError("Password must be at least 4 characters.")
+        pw_hash = generate_password_hash(password)
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        try:
+            with self._connect() as conn:
+                conn.execute(
+                    "INSERT INTO users (username, password_hash, created_at) VALUES (?, ?, ?)",
+                    (username, pw_hash, now),
+                )
+            return True
+        except sqlite3.IntegrityError:
+            return False
+
+    def verify_user(self, username: str, password: str) -> bool:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT password_hash FROM users WHERE username = ?",
+                (username,),
+            ).fetchone()
+        if not row:
+            return False
+        return check_password_hash(row["password_hash"], password)
+
