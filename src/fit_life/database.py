@@ -91,7 +91,7 @@ class FitnessRepository:
             )
 
     def recent_entries(self, username: str, limit: int = 10) -> List[Dict]:
-        safe_limit = max(1, min(100, int(limit)))
+        safe_limit = max(1, min(200, int(limit)))
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT id, username, heart_rate, steps, calories, timestamp FROM fitness_data WHERE username = ? ORDER BY id DESC LIMIT ?",
