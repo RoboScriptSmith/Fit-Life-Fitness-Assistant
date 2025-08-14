@@ -29,7 +29,7 @@ def build_recommendations(summary: Dict[str, object], step_goal: int = 8000, cal
             remaining = step_goal - total_steps
             tips.append(f"Add ~{remaining} steps with a 15-20 minute brisk walk to hit your {step_goal} step target.")
         else:
-            tips.append("Daily step goal reached! Prioritize stretching and hydration.")
+            tips.append("Daily step goal achieved! Prioritize stretching and hydration.")
 
         if total_cal < calorie_goal:
             tips.append(f"Need ~{calorie_goal - total_cal} kcal more active burn to reach your session goal.")
