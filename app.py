@@ -53,7 +53,7 @@ def create_app(config: Optional[AppConfig] = None, repo: Optional[FitnessReposit
             if store.verify_user(username, password):
                 session["username"] = username
                 return redirect(url_for("dashboard"))
-            return render_template("index.html", error="Invalid username or password."), 401
+            return render_template("index.html", error="Invalid username or password provided."), 401
         return render_template("index.html")
 
     @app.route("/logout", methods=["POST", "GET"])
