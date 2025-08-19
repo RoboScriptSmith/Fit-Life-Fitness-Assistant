@@ -15,6 +15,8 @@
   </head>
   <body>
     <h2>Welcome, {{ username }}</h2>
+    {% if summary %}<p>Total Steps: <strong>{{ summary.total_steps }}</strong> | Avg HR: <strong>{{ summary.avg_heart_rate }} bpm</strong></p>{% endif %}
+    {% if recommendations %}<p>Zone: <strong>{{ recommendations.zone }}</strong> ({{ recommendations.step_goal_progress_pct }}% goal)</p>{% endif %}
 
     <div class="dashboard-container">
       <div class="chart-card">
