@@ -28,7 +28,7 @@ h2 {
 
 .chart-card {
     background: #f9f9f9;
-    width: 600px;
+    width: min(600px, 90vw);
     height: 250px;
     padding: 20px;
     border-radius: 12px;
