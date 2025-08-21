@@ -14,7 +14,7 @@ def publish_once(url: str, username: str) -> dict:
         "steps": random.randint(800, 3200),
         "calories": random.randint(90, 340),
     }
-    resp = requests.post(url, json=payload, timeout=10)
+    resp = requests.post(url, json=payload, timeout=15)
     resp.raise_for_status()
     return resp.json()
 
