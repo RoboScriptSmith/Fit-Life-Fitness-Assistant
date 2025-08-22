@@ -31,7 +31,9 @@ class TestFitLifeApp(unittest.TestCase):
 
         summ = self.client.get("/api/v1/summary/runner1")
         self.assertEqual(summ.status_code, 200)
-        self.assertEqual(summ.get_json()["summary"]["total_steps"], 5200)
+        payload = summ.get_json()
+        self.assertEqual(payload["summary"]["total_steps"], 5200)
+        self.assertIn("zone", payload["recommendations"])
 
         dash = self.client.get("/dashboard")
         self.assertEqual(dash.status_code, 200)
