@@ -4,7 +4,7 @@
 def validate_username(username: str) -> str:
     clean = (username or "").strip()
     if len(clean) < 3 or len(clean) > 40 or not clean.replace("_", "").isalnum():
-        raise ValueError("Username must be 3-40 alphanumeric/underscore characters.")
+        raise ValueError("Username must be 3-40 alphanumeric or underscore characters.")
     return clean
 
 
