@@ -20,5 +20,10 @@ class TestValidatorsAndInsights(unittest.TestCase):
         self.assertEqual(rec["step_goal_progress_pct"], 100.0)
 
 
+    def test_short_username_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_telemetry({"username": "ab", "heart_rate": 80, "steps": 100, "calories": 20})
+
+
 if __name__ == "__main__":
     unittest.main()
