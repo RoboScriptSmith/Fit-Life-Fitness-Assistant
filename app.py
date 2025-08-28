@@ -27,7 +27,7 @@ def create_app(config: Optional[AppConfig] = None, repo: Optional[FitnessReposit
     @app.route("/health", methods=["GET"])
     @app.route("/api/v1/health", methods=["GET"])
     def health():
-        return jsonify({"status": "ok", "service": "fit-life-fitness-assistant"})
+        return jsonify({"status": "ok", "service": "fit-life-fitness-assistant", "version": "1.0.0"})
 
     @app.route("/register", methods=["GET", "POST"])
     def register():
