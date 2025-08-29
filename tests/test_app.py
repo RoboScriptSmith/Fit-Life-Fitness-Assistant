@@ -19,7 +19,9 @@ class TestFitLifeApp(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_register_upload_and_summary_endpoints(self):
-        self.assertEqual(self.client.get("/health").status_code, 200)
+        h = self.client.get("/health")
+        self.assertEqual(h.status_code, 200)
+        self.assertEqual(h.get_json()["version"], "1.0.0")
         reg = self.client.post("/register", data={"username": "runner1", "password": "pass123"}, follow_redirects=False)
         self.assertEqual(reg.status_code, 302)
 
