@@ -36,7 +36,7 @@ def build_recommendations(summary: Dict[str, object], step_goal: int = 8000, cal
         if zone == "peak_effort":
             tips.append("Average heart rate is in peak effort range — insert recovery intervals and monitor breathing.")
         elif zone == "resting_recovery":
-            tips.append("Heart rate indicates recovery zone — suitable for mobility work or progressive cardio.")
+            tips.append("Heart rate indicates recovery zone — ideal for mobility work or progressive cardio.")
 
     step_progress = min(100.0, round((total_steps / step_goal) * 100.0, 1)) if step_goal else 0.0
     return {
