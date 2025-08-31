@@ -28,3 +28,6 @@ Run tests:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+---
+Release Version: `1.0.0`
