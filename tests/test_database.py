@@ -27,5 +27,11 @@ class TestFitnessRepository(unittest.TestCase):
         self.assertEqual(summary["avg_heart_rate"], 115.0)
 
 
+    def test_empty_user_summary(self):
+        empty = self.repo.user_summary("nobody")
+        self.assertEqual(empty["readings"], 0)
+        self.assertEqual(empty["total_steps"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
